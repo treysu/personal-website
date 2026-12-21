@@ -168,18 +168,11 @@ h2 {
 .vibe h2 { font-size: 1.4rem; margin-bottom: 1rem; }
 
 /* About */
-.about {
-  display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start;
-  margin-top: 4.5rem;
-}
-.about > div { max-width: 38rem; }
+.about { margin-top: 4rem; }
+.about a { display: inline-flex; align-items: center; gap: 1.25rem; text-decoration: none; }
 .about img {
-  width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+  width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
   box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--yellow);
 }
-.about h2 { margin-bottom: 0.75rem; }
-.about p { margin: 0 0 0.9rem; text-wrap: pretty; }
-@media (max-width: 560px) {
-  .about { grid-template-columns: 1fr; gap: 1.25rem; }
-  .about img { width: 96px; height: 96px; }
-}
+.about a > span { font-family: var(--serif); font-size: 1.6rem; }
+.about a:hover > span { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
