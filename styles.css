@@ -79,7 +79,7 @@ h2 {
 
 /* Hero */
 .hero { max-width: 44rem; margin-bottom: 5rem; }
-.hero .mark { display: block; width: 96px; height: 96px; margin: 0 0 1.5rem -8px; }
+.mark { position: absolute; top: 14px; right: clamp(1rem, 4vw, 3rem); width: 64px; height: 64px; }
 .hero h1 { font-size: clamp(3rem, 10vw, 5.5rem); letter-spacing: -0.025em; }
 
 .contact { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
@@ -153,7 +153,7 @@ h2 {
 @media (max-width: 560px) {
   main.page { padding-top: 6vh; }
   .hero { margin-bottom: 4rem; }
-  .hero .mark { width: 72px; height: 72px; }
+  .mark { width: 48px; height: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
