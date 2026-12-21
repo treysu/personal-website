@@ -89,7 +89,6 @@ div.reel { aspect-ratio: auto; padding: 3.5rem 1rem; display: grid; place-items:
 }
 .teams .team, .teams .team-meta { padding: 0 1.4rem; }
 .team-img { display: block; width: 100%; height: auto; aspect-ratio: 1032 / 500; object-fit: cover; margin-bottom: 1rem; }
-.team-img-blank { display: grid; place-items: center; background: var(--surface); color: var(--muted); font-weight: 600; letter-spacing: -.01em; }
 .teams a:hover { border-color: var(--muted); }
 .team { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
 .team-meta { color: var(--muted); font-size: .9rem; }
