@@ -84,9 +84,12 @@ div.reel { aspect-ratio: auto; padding: 3.5rem 1rem; display: grid; place-items:
 .teams { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
 .teams a {
   display: flex; flex-direction: column; gap: .2rem; height: 100%;
-  padding: 1.3rem 1.4rem; border: 1px solid var(--rule); border-radius: 8px;
+  padding: 0 0 1.3rem; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;
   text-decoration: none; transition: border-color .2s;
 }
+.teams .team, .teams .team-meta { padding: 0 1.4rem; }
+.team-img { display: block; width: 100%; height: auto; aspect-ratio: 1032 / 500; object-fit: cover; margin-bottom: 1rem; }
+.team-img-blank { display: grid; place-items: center; background: var(--surface); color: var(--muted); font-weight: 600; letter-spacing: -.01em; }
 .teams a:hover { border-color: var(--muted); }
 .team { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
 .team-meta { color: var(--muted); font-size: .9rem; }
