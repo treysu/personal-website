@@ -59,7 +59,21 @@ h2 {
   font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
 }
 
-/* Bio */
+/* Bio page */
+.back {
+  position: absolute; top: 24px; left: clamp(1rem, 4vw, 3rem); z-index: 2;
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .4rem .95rem .4rem .8rem; border: 1.5px solid var(--rule); border-radius: 999px;
+  font-weight: 600; font-size: .9rem; text-decoration: none; transition: border-color .2s;
+}
+.back:hover { border-color: var(--text); }
+.back .arrow { color: var(--red); transition: transform .2s; }
+.back:hover .arrow { transform: translateX(-3px); }
+.bio-page {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem);
+  align-items: start; padding-top: clamp(5.5rem, 12vh, 7rem); padding-bottom: 5rem;
+}
+.bio-page h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin-bottom: 1.5rem; }
 .bio-text { max-width: 40rem; font-size: 1.15rem; line-height: 1.65; }
 .bio-text p { margin: 0 0 1em; }
 .bio-text p:last-child { margin-bottom: 0; }
@@ -115,6 +129,7 @@ a:hover .ico.ext { opacity: 1; }
 
 @media (max-width: 680px) {
   .hero { grid-template-columns: 1fr; padding-top: 5rem; gap: 1.5rem; }
+  .bio-page { grid-template-columns: 1fr; gap: 1.5rem; }
   .headshot { max-width: 22rem; }
   .shows a, .shows .row { grid-template-columns: 4.25rem 1fr; }
   .shows .go { grid-column: 2; }
@@ -123,6 +138,7 @@ a:hover .ico.ext { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .mark, .btn, .shows a, .teams a { transition: none; }
+  .mark, .btn, .shows a, .teams a, .back, .back .arrow { transition: none; }
+  .back:hover .arrow { transform: none; }
   .mark:hover { transform: none; }
 }
