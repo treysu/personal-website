@@ -1,220 +1,79 @@
-/* General Styles */
+:root {
+  --bg: #fbfaf7;
+  --text: #1b1b1b;
+  --muted: #555350;
+  --rule: #e4e1da;
+  --focus: #1b1b1b;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131312;
+    --text: #ecebe8;
+    --muted: #a9a7a2;
+    --rule: #2c2b29;
+    --focus: #ecebe8;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
 body {
-    font-family: 'Arial', sans-serif;
-    color: #333;
-    margin: 0;
-    padding: 0;
-    background-color: #f9f9f9;
-    height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 }
 
-header {
-    width: 100%;
-    text-align: center;
-    padding: 10px 0;
-    background-color: rgba(255, 255, 255, 0.8);
-    color: #007BFF;
-    font-size: 24px;
-    font-weight: bold;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 18vh 1.5rem 4rem;
 }
 
-nav {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    padding: 10px 0;
+h1 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 400;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
-nav a, .download-link {
-    color: #007BFF;
-    text-decoration: none;
+.lede {
+  margin: 0.75rem 0 3rem;
+  color: var(--muted);
 }
 
-nav a {
-    font-size: 18px;
-    margin: 0 10px;
-    position: relative;
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+/* Link list */
+.links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.links li { border-bottom: 1px solid var(--rule); }
+.links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  text-decoration: none;
 }
+.links .label { font-weight: 500; }
+.links .detail { color: var(--muted); font-size: 0.94rem; text-align: right; overflow-wrap: anywhere; }
+.links a:hover .label { text-decoration: underline; }
 
-.download-link {
-    position: absolute;
-    right: 20px;
-    top: 15px;
-    font-size: 16px;
-    opacity: 0.8;
-}
+/* Bio page */
+.back { display: inline-block; margin-bottom: 2.5rem; color: var(--muted); font-size: 0.94rem; }
+.portrait { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: block; margin-bottom: 1.5rem; }
+.prose p { margin: 0 0 1.1rem; }
 
-/* Link Interactions */
-.download-link:hover, nav a:hover, .splash .links a:hover, .content a:hover {
-    text-decoration: underline;
-    opacity: 1;
-}
+footer { margin-top: 4rem; color: var(--muted); font-size: 0.85rem; }
 
-/* Splash/Home Page Specific Styles */
-.splash {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(to bottom right, #6a11cb, #2575fc);
-    color: white;
-}
-
-.splash h1 {
-    font-size: 48px;
-    margin: 20px 0;
-}
-
-.splash p, .splash nav {
-    font-size: 24px;
-}
-
-.splash .links a, .splash nav a {
-    display: inline-block;
-    font-size: 20px;
-    padding: 8px;
-    color: #fff;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-    text-decoration: none;
-
-}
-
-.splash .links i {
-    margin-right: 5px;
-}
-
-/* Content Sections for Bio and Resume Pages */
-.content, .pdf-container, .bio-container {
-    background-color: white;
-    text-align: center;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.content, .pdf-container {
-    max-width: 100%;
-    width: 95%;
-    margin: 20px auto;
-    padding: 20px;
-}
-
-.content ul {
-    list-style: none;
-    padding: 0;
-}
-
-.content ul li, .content a {
-    padding: 10px;
-    margin: 5px 0;
-    color: #007BFF;
-}
-
-/* PDF Container Styles */
-.pdf-container {
-    height: 100vh;
-    width: 70%;
-    border: 1px solid #ccc;
-    overflow: auto;
-}
-
-.pdf-container iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
-/* Animation */
-.pdf-container {
-    animation: fadeIn 1s ease-in-out;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-
-
-.fixed-container {
-    left: 0;
-    bottom: 0;
-    width: 100px;
-    height: 100px;
-    position: fixed;
-    z-index: 1000;
-}
-
-
-
-/* Additional Styles */
-.contact-info {
-    background: #333;
-    color: white;
-    padding: 10px 0;
-}
-
-.corner-logo {
-
-    width: 70px;
-
-}
-
-.main-logo {
-    width: 150px;
-}
-.logo, .corner-logo {
-    height: auto;
-    display: block;
-    margin: 0 auto;
-}
-/* Bio Page Specific Styles */
-.bio-container {
-    background-color: white;
-    width: 80%;
-    margin: 40px auto;
-    padding: 40px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    border: 1px solid #D0D0D0;
-    border-radius: 10px;
-}
-
-.name-heading {
-    font-size: 36px;
-    color: #007BFF;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-}
-
-.profile-pic {
-    width: 250px;
-    height: auto;
-    border-radius: 50%;
-    margin: 0 auto 20px;
-    display: block;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-}
-
-.bio-text {
-    text-align: left;
-    margin-top: 20px;
-}
-
-.bio-name {
-    font-family: 'Roboto Mono', monospace; /* Roboto Mono font for a techy look */
-    font-size: 3em; /* Larger font size for prominence */
-    color: #007BFF; /* Stylish, eye-catching color */
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Subtle shadow for depth */
-}
-
-.highlight {
-    color: #007BFF; /* Choose your preferred color */
-    font-size: 1.2em; /* Larger size; adjust as needed */
-    font-weight: bold; /* Optional: makes the word bold */
+@media (max-width: 420px) {
+  main { padding-top: 12vh; }
+  h1 { font-size: 2.2rem; }
 }
