@@ -2,7 +2,7 @@
 
 Source for [treysu.com](https://treysu.com). Plain HTML and CSS, no build step.
 
-- `/` asks whether you're here for software or improv.
+- `/` asks whether you're here for software or improv. **Hidden for now:** `_redirects` sends `/` and `/improv/*` to `/software/`.
 - `/software/` has projects, GitHub, LinkedIn, resume, and the About page.
 - `/improv/` has shows, reel, and teams.
 

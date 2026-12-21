@@ -1,2 +1,9 @@
 /bio.html /software/bio.html 301
 /bio /software/bio.html 301
+
+# Chooser and improv are hidden for now: everything goes to the software site.
+# Delete these lines to bring them back (and restore the improv link in software/index.html's footer).
+/ /software/ 302
+/index.html /software/ 302
+/improv /software/ 302
+/improv/* /software/ 302
