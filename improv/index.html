@@ -29,24 +29,15 @@
 
   <section id="shows" aria-labelledby="shows-h">
     <h2 id="shows-h">Upcoming shows</h2>
-    <!-- One <li> per show. Copy a block, change the date, name, team, venue and link. -->
-    <ul class="shows">
+    <!-- Dated one-off shows come from shows.json (added by shows.js, past dates hidden).
+         Weekly shows are the rows below; copy one to add another. -->
+    <ul class="shows" id="show-list">
       <li>
-        <a href="#">
-          <span class="date"><span class="mon">Jan</span> <span class="day">00</span></span>
+        <a href="https://www.theboxabq.com/shows-tickets">
+          <span class="date"><span class="mon">Every</span> <span class="day">Fri</span></span>
           <span class="info">
-            <span class="show">Show name</span>
-            <span class="where">Team name · Venue · 7:30 PM</span>
-          </span>
-          <span class="go">Tickets<span class="ico ext" aria-hidden="true"></span><span class="sr-only"> (external site)</span></span>
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <span class="date"><span class="mon">Feb</span> <span class="day">00</span></span>
-          <span class="info">
-            <span class="show">Show name</span>
-            <span class="where">Team name · Venue · 8:00 PM</span>
+            <span class="show">The Nightcap</span>
+            <span class="where">Long form improv · The Box · 9:15 PM</span>
           </span>
           <span class="go">Tickets<span class="ico ext" aria-hidden="true"></span><span class="sr-only"> (external site)</span></span>
         </a>
@@ -64,16 +55,16 @@
     <h2 id="teams-h">Teams</h2>
     <ul class="teams">
       <li>
-        <a href="https://www.instagram.com/catonaleash_improv/">
-          <img class="team-img" src="img/cat-on-a-leash.jpg" alt="Cat on a Leash: long form improv at The Box" width="1032" height="500" loading="lazy">
-          <span class="team">Cat on a Leash<span class="ico ext" aria-hidden="true"></span><span class="sr-only"> (external site)</span></span>
+        <a href="https://www.instagram.com/thenightcap_improv/">
+          <img class="team-img" src="img/the-nightcap.jpg" alt="The Nightcap: long form improv comedy, Fridays at 9:15 PM" width="1032" height="500" loading="lazy">
+          <span class="team">The Nightcap<span class="ico ext" aria-hidden="true"></span><span class="sr-only"> (external site)</span></span>
           <span class="team-meta">The Box Performance Space · Instagram</span>
         </a>
       </li>
       <li>
-        <a href="https://www.instagram.com/thenightcap_improv/">
-          <img class="team-img" src="img/the-nightcap.jpg" alt="The Nightcap: long form improv comedy, Fridays at 9:15 PM" width="1032" height="500" loading="lazy">
-          <span class="team">The Nightcap<span class="ico ext" aria-hidden="true"></span><span class="sr-only"> (external site)</span></span>
+        <a href="https://www.instagram.com/catonaleash_improv/">
+          <img class="team-img" src="img/cat-on-a-leash.jpg" alt="Cat on a Leash: long form improv at The Box" width="1032" height="500" loading="lazy">
+          <span class="team">Cat on a Leash<span class="ico ext" aria-hidden="true"></span><span class="sr-only"> (external site)</span></span>
           <span class="team-meta">The Box Performance Space · Instagram</span>
         </a>
       </li>
@@ -85,5 +76,6 @@
     <span>Also: <a href="../software/">software development</a></span>
   </footer>
 </main>
+<script src="shows.js" defer></script>
 </body>
 </html>

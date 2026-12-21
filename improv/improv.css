@@ -62,7 +62,7 @@ h2 {
 /* Shows */
 .shows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .shows li { border-bottom: 1px solid var(--rule); }
-.shows a {
+.shows a, .shows .row {
   display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1.25rem; align-items: center;
   padding: 1.1rem .25rem; text-decoration: none; transition: background-color .2s;
 }
@@ -111,7 +111,7 @@ a:hover .ico.ext { opacity: 1; }
 @media (max-width: 680px) {
   .hero { grid-template-columns: 1fr; padding-top: 5rem; gap: 1.5rem; }
   .headshot { max-width: 22rem; }
-  .shows a { grid-template-columns: 4.25rem 1fr; }
+  .shows a, .shows .row { grid-template-columns: 4.25rem 1fr; }
   .shows .go { grid-column: 2; }
   .mark img { width: 40px; height: 40px; }
 }
