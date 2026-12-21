@@ -79,7 +79,9 @@ h2 {
 
 /* Hero */
 .hero { max-width: 44rem; margin-bottom: 5rem; }
-.mark { position: absolute; top: 14px; right: clamp(1rem, 4vw, 3rem); width: 64px; height: 64px; }
+.mark { position: absolute; top: 14px; right: clamp(1rem, 4vw, 3rem); display: block; border-radius: 12px; transition: transform .2s; }
+.mark img { display: block; width: 64px; height: 64px; }
+.mark:hover { transform: rotate(-6deg) scale(1.05); }
 .hero h1 { font-size: clamp(3rem, 10vw, 5.5rem); letter-spacing: -0.025em; }
 
 .contact { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
@@ -140,7 +142,19 @@ h2 {
 .repos .stars { text-align: right; }
 
 /* Bio page */
-.back { display: inline-block; margin-bottom: 2.5rem; color: var(--muted); font-size: 0.94rem; }
+.back {
+  position: absolute; top: 72px; left: clamp(1rem, 4vw, 3rem);
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .45rem 1rem .45rem .8rem;
+  border: 1.5px solid var(--rule); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font-weight: 600; font-size: .92rem; text-decoration: none;
+  transition: border-color .2s, background-color .2s;
+}
+.back .arrow { color: var(--red); transition: transform .2s; }
+.back:hover { border-color: var(--text); background: var(--hover); }
+.back:hover .arrow { transform: translateX(-3px); }
+main.sub { padding-top: max(12vh, 9rem); }
 .portrait {
   width: 104px; height: 104px; border-radius: 50%; object-fit: cover; display: block;
   margin-bottom: 1.5rem;
@@ -153,12 +167,13 @@ h2 {
 @media (max-width: 560px) {
   main.page { padding-top: 6vh; }
   .hero { margin-bottom: 4rem; }
-  .mark { width: 48px; height: 48px; }
+  .mark img { width: 48px; height: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stripes span { animation: none; }
-  .btn, .featured a, .repos a { transition: none; }
+  .btn, .featured a, .repos a, .back, .back .arrow, .mark { transition: none; }
+  .mark:hover, .back:hover .arrow { transform: none; }
   .featured a:hover { transform: none; }
 }
 
