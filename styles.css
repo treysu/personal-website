@@ -78,10 +78,9 @@ h2 {
 }
 
 /* Hero */
-.hero { max-width: 44rem; margin-bottom: 6rem; }
+.hero { max-width: 44rem; margin-bottom: 5rem; }
 .hero .mark { display: block; width: 96px; height: 96px; margin: 0 0 1.5rem -8px; }
 .hero h1 { font-size: clamp(3rem, 10vw, 5.5rem); letter-spacing: -0.025em; }
-.hero .intro { margin: 1.5rem 0 2rem; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.55; text-wrap: pretty; }
 
 .contact { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
 .btn {
@@ -98,58 +97,37 @@ h2 {
 .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
 .btn-primary:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
 
-/* Projects */
-.projects {
-  list-style: none; margin: 0; padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: 1rem;
+/* Featured projects */
+.featured {
+  list-style: none; margin: 0 0 2.5rem; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem;
 }
-.projects a {
-  --c: var(--blue);
-  display: flex; flex-direction: column;
-  height: 100%;
-  padding: 1.4rem 1.4rem 1.2rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-top: 5px solid var(--c);
+.featured a { --c: var(--red); display: block; text-decoration: none; }
+.featured li:nth-child(2) a { --c: var(--yellow); }
+.featured img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
   border-radius: 10px;
-  text-decoration: none;
-  transition: transform .2s, box-shadow .2s;
+  border-bottom: 5px solid var(--c);
+  transition: transform .25s, box-shadow .25s;
 }
-.projects a:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(20,24,43,.25); }
-.projects li:nth-child(3n+1) a { --c: var(--red); }
-.projects li:nth-child(3n+2) a { --c: var(--yellow); }
-.projects li:nth-child(3n+3) a { --c: var(--blue); }
-.projects h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
-.projects p { margin: 0 0 1.2rem; color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
-.projects .meta { margin-top: auto; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); }
+.featured a:hover img { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgba(20,24,43,.45); }
+.featured .name { display: block; margin-top: 0.9rem; font-weight: 600; font-size: 1.05rem; }
+.featured a:hover .name { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+.featured .meta { display: block; color: var(--muted); font-size: 0.88rem; }
 
-.more { margin: 1.5rem 0 0; color: var(--muted); }
-.more a { text-decoration-color: var(--red); text-decoration-thickness: 2px; color: var(--text); }
-
-/* About strip */
-.about {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 2rem;
-  align-items: start;
-  margin-top: 6rem;
-  padding-top: 3rem;
-  border-top: 1px solid var(--rule);
+/* Repo list */
+.repos { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.repos li { border-bottom: 1px solid var(--rule); }
+.repos a {
+  display: grid; grid-template-columns: 1fr auto 6.5rem; gap: 1rem; align-items: baseline;
+  padding: 0.8rem 0.25rem; text-decoration: none;
+  transition: background-color .2s;
 }
-.about > div { max-width: 38rem; }
-.about img {
-  width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
-  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--yellow);
-}
-.about h2 { margin-bottom: 0.75rem; }
-.about p { margin: 0 0 0.9rem; text-wrap: pretty; }
-.about a { text-decoration-color: var(--blue); text-decoration-thickness: 2px; }
-
-.footer { margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
-.say-hi { margin: 0; font-family: var(--serif); font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.35; max-width: 40rem; }
-.say-hi a { display: inline-block; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.repos a:hover { background: var(--hover); }
+.repos .name { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.95rem; }
+.repos a:hover .name { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; }
+.repos .meta, .repos .stars { color: var(--muted); font-size: 0.88rem; }
+.repos .stars { text-align: right; }
 
 /* Bio page */
 .back { display: inline-block; margin-bottom: 2.5rem; color: var(--muted); font-size: 0.94rem; }
@@ -166,12 +144,13 @@ h2 {
   main.page { padding-top: 6vh; }
   .hero { margin-bottom: 4rem; }
   .hero .mark { width: 72px; height: 72px; }
-  .about { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 4rem; }
-  .about img { width: 96px; height: 96px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stripes span { animation: none; }
-  .btn, .projects a { transition: none; }
-  .projects a:hover { transform: none; }
+  .btn, .featured img, .repos a { transition: none; }
+  .featured a:hover img { transform: none; }
 }
+
+.site-foot { margin-top: 5rem; color: var(--muted); font-size: 0.85rem; }
+.repos .name.all { font-family: inherit; font-weight: 600; }
