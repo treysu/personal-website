@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trey Sullivent</title>
-<meta name="description" content="Trey Sullivent, software developer. Links to GitHub, LinkedIn, resume, and email.">
+<meta name="description" content="Trey Sullivent, software developer. Automation by day, homelab tools and side projects by night.">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1426" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/favicon/favicon.svg" type="image/svg+xml">
@@ -15,23 +15,81 @@
 </head>
 <body>
 <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
-<main>
-  <div class="intro">
-    <img src="img/logo.svg" alt="" width="88" height="88">
+
+<main class="page">
+  <header class="hero">
+    <img class="mark" src="img/logo.svg" alt="" width="96" height="96">
     <h1>Trey Sullivent</h1>
-  </div>
-  <p class="lede">Software developer. I automate the boring stuff, build pipelines, and keep a homelab running that is probably too big.</p>
-  <p class="aside">Off the clock: running a D&amp;D campaign, losing discs on the course, and watching movies that are so bad they're good.</p>
+    <p class="intro">I'm a software developer. I automate other people's busywork for a living, then go home and build tools for a homelab that is probably too big. Most of it ends up on GitHub.</p>
+    <nav class="contact" aria-label="Contact">
+      <a class="btn btn-primary" href="mailto:trey.sullivent@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/treysu">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/treysullivent">LinkedIn</a>
+      <a class="btn" href="https://github.com/treysu/treysu/blob/main/Trey%20Sullivent%20-%20Resume.pdf">Resume</a>
+    </nav>
+  </header>
 
-  <ul class="links">
-    <li><a href="https://github.com/treysu"><span class="label">GitHub</span><span class="detail">treysu</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="https://linkedin.com/in/treysullivent"><span class="label">LinkedIn</span><span class="detail">treysullivent</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="mailto:trey.sullivent@gmail.com"><span class="label">Email</span><span class="detail">trey.sullivent@gmail.com</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="https://github.com/treysu/treysu/blob/main/Trey%20Sullivent%20-%20Resume.pdf"><span class="label">Resume</span><span class="detail">PDF</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="https://treysu.github.io/"><span class="label">Projects</span><span class="detail">Side projects and experiments</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="bio.html"><span class="label">About</span><span class="detail">The longer version</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-  </ul>
+  <section aria-labelledby="made">
+    <h2 id="made">Things I've made</h2>
+    <ul class="projects">
+      <li>
+        <a href="https://github.com/treysu/letterboxd-plex-sync">
+          <h3>Letterboxd Plex Sync</h3>
+          <p>Copies my Letterboxd ratings, watch history and watchlist into Plex, so the server knows what I've already seen. Runs as a Docker container on a cron.</p>
+          <span class="meta">Python · Docker · 60+ stars</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://treysu.github.io/abq-inspections/">
+          <h3>ABQ Restaurant Inspections</h3>
+          <p>Albuquerque posts its restaurant inspections as one PDF that gets overwritten every week. This saves each one and turns them into a searchable map with full history.</p>
+          <span class="meta">Python · GitHub Actions · live site</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/mBaratta96/letterboxd_stats/pulls?q=author%3Atreysu">
+          <h3>letterboxd_stats</h3>
+          <p>An open-source Letterboxd CLI that my Plex sync is built on. I added environment variable config upstream and have a bigger refactor in review.</p>
+          <span class="meta">Python · contributor</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/treysu/roll20-macros">
+          <h3>Roll20 Macros</h3>
+          <p>The macro collection I lean on while running D&amp;D 5e on Roll20. Spells, attacks and the bookkeeping nobody wants to do at the table.</p>
+          <span class="meta">Roll20 · D&amp;D 5e</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/treysu/velocity">
+          <h3>Velocity Docker Image</h3>
+          <p>A Docker image for the Velocity Minecraft proxy. A GitHub Action watches for upstream releases and builds a new image without me touching it.</p>
+          <span class="meta">Docker · GitHub Actions</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://treysu.github.io/js-animations/">
+          <h3>JS Animations</h3>
+          <p>Small canvas and CSS animations I made to play with motion, in a gallery that respects reduced-motion settings.</p>
+          <span class="meta">HTML · Canvas · CSS</span>
+        </a>
+      </li>
+    </ul>
+    <p class="more"><a href="https://github.com/treysu">Everything else is on GitHub</a> · <a href="https://treysu.github.io/">Smaller experiments</a></p>
+  </section>
 
+  <section class="about" aria-labelledby="about">
+    <img src="profile-pic.jpg" alt="Trey Sullivent" width="120" height="120">
+    <div>
+      <h2 id="about">Off the clock</h2>
+      <p>I run a D&amp;D campaign, lose discs at the disc golf course, and have a real soft spot for movies that are so bad they're good. Most of my side projects start because one of those hobbies needed a tool that didn't exist yet.</p>
+      <p><a href="bio.html">The longer version</a></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="say-hi">Want to talk automation, homelabs, or your last dungeon? <a href="mailto:trey.sullivent@gmail.com">trey.sullivent@gmail.com</a></p>
+  </footer>
 </main>
 </body>
 </html>
